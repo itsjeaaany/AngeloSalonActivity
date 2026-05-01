@@ -3,7 +3,8 @@
 @section('title', 'Login')
 
 @section('content')
-<h3 style="color: #e2e8f0; margin-bottom: 30px; text-align: center; font-weight: 700;">Sign In to Your Account</h3>
+<h3>Sign In to Your Account</h3>
+<p class="auth-form-text">Enter your credentials to access your salon dashboard, manage appointments, and process payments.</p>
 
 <form action="{{ route('login') }}" method="POST">
     @csrf
@@ -28,7 +29,7 @@
         @enderror
     </div>
 
-    <button type="submit" class="btn btn-primary w-100" style="padding: 12px; font-size: 1rem; font-weight: 600; margin-top: 10px;">
+    <button type="submit" class="btn btn-primary auth-submit-btn w-100 mt-3">
         <i class="fas fa-sign-in-alt"></i> Sign In
     </button>
 </form>

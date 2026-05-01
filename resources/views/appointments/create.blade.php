@@ -14,16 +14,16 @@
             <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #2a3f5f;">
                 <h5 style="color: #e2e8f0; font-weight: 700; margin-bottom: 15px;"><i class="fas fa-spa"></i> Service Selection</h5>
                 <div class="mb-4">
-                    <label for="service_id" class="form-label"><i class="fas fa-list"></i> Select Service <span style="color: #ef4444;">*</span></label>
-                    <select class="form-select @error('service_id') is-invalid @enderror" id="service_id" name="service_id" required>
-                        <option value="">-- Choose a service --</option>
+                    <label for="service_ids" class="form-label"><i class="fas fa-list"></i> Select Service(s) <span style="color: #ef4444;">*</span></label>
+                    <select class="form-select @error('service_ids') is-invalid @enderror" id="service_ids" name="service_ids[]" multiple size="6" required>
                         @foreach ($services as $service)
-                            <option value="{{ $service->id }}" {{ old('service_id') == $service->id ? 'selected' : '' }}>
+                            <option value="{{ $service->id }}" {{ in_array($service->id, old('service_ids', [])) ? 'selected' : '' }}>
                                 {{ $service->name }} - PHP {{ number_format($service->price, 2) }} ({{ $service->duration }} mins)
                             </option>
                         @endforeach
                     </select>
-                    @error('service_id')
+                    <small class="text-muted">Hold Ctrl / Command to select multiple services.</small>
+                    @error('service_ids')
                         <div class="invalid-feedback d-block" style="color: #ef4444;">{{ $message }}</div>
                     @enderror
                 </div>

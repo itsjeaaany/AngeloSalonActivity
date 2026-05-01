@@ -43,7 +43,7 @@
                 @foreach ($payments as $payment)
                     <tr>
                         <td><strong>{{ $payment->appointment->customer_name }}</strong></td>
-                        <td>{{ $payment->appointment->service->name }}</td>
+                        <td>{{ $payment->appointment->service_names }}</td>
                         <td style="color: #22c55e; font-weight: 600;">PHP {{ number_format($payment->amount, 2) }}</td>
                         <td style="color: #cbd5e1; font-size: 0.9rem;">{{ $payment->payment_method ?? '—' }}</td>
                         <td>

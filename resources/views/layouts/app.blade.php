@@ -16,9 +16,295 @@
         body {
             background-color: #0f1419;
             color: #fff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Verdana, sans-serif;
             display: flex;
             min-height: 100vh;
+        }
+
+        .auth-page-container {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: radial-gradient(circle at top, rgba(99, 102, 241, 0.14), transparent 34%), linear-gradient(180deg, #0a1018 0%, #0f1419 100%);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 1360px;
+            min-height: 520px;
+            display: flex;
+            overflow: hidden;
+            border-radius: 28px;
+            background: rgba(15, 20, 25, 0.96);
+            border: 1px solid rgba(66, 94, 169, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .auth-side {
+            flex: 0 0 440px;
+            min-width: 420px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.95), rgba(99, 102, 241, 0.92));
+            padding: 52px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+        }
+
+        .auth-side h1 {
+            margin: 0;
+            font-size: 3rem;
+            line-height: 1.03;
+            letter-spacing: -0.05em;
+        }
+
+        .auth-side p {
+            color: rgba(226, 232, 240, 0.92);
+            margin-top: 18px;
+            font-size: 1.02rem;
+            max-width: 380px;
+            line-height: 1.7;
+        }
+
+        .auth-highlights {
+            margin-top: 42px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .auth-highlight {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .auth-highlight h3 {
+            margin: 0 0 12px;
+            font-size: 1.05rem;
+            color: #eef2ff;
+        }
+
+        .auth-highlight p {
+            margin: 0;
+            color: rgba(226, 232, 240, 0.85);
+            font-size: 0.97rem;
+            line-height: 1.7;
+        }
+
+        .auth-form-panel {
+            flex: 1 1 auto;
+            padding: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f1419;
+        }
+
+        .auth-form-card {
+            width: 100%;
+            max-width: 620px;
+            border-radius: 28px;
+            background: linear-gradient(180deg, #111827 0%, #111827 100%);
+            border: 1px solid #2a3f5f;
+            padding: 48px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.24);
+        }
+
+        .auth-form-card h3 {
+            margin-bottom: 12px;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+            text-align: center;
+        }
+
+        .auth-form-card .auth-form-text {
+            margin-bottom: 30px;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .auth-form-card .form-label {
+            color: #cbd5e1;
+        }
+
+        .auth-form-card .form-control {
+            background: #111827;
+            border: 1px solid #2a3f5f;
+            color: #fff;
+        }
+
+        .auth-form-card .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 0.15rem rgba(99, 102, 241, 0.25);
+        }
+
+        .auth-form-card .btn-primary {
+            min-height: 52px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 14px;
+        }
+
+        .auth-form-card .btn-primary.auth-submit-btn {
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .auth-form-card .btn-primary.auth-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 32px rgba(99, 102, 241, 0.2);
+        }
+
+        .auth-form-card .auth-footer {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .auth-form-card .auth-footer a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-form-card .auth-footer a:hover {
+            color: #dbeafe;
+        }
+
+        .auth-form-card .form-control {
+            background: #111827;
+            border: 1px solid #2a3f5f;
+            color: #fff;
+        }
+
+        .auth-form-card .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 0.15rem rgba(99, 102, 241, 0.25);
+        }
+
+        .auth-form-card .btn-primary {
+            width: 100%;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #a0aec0;
+            font-size: 0.95rem;
+        }
+
+        .auth-footer a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            color: #bfdbfe;
+        }
+
+        .welcome-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .welcome-hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .welcome-hero-copy {
+            text-align: left;
+        }
+
+        .welcome-actions a {
+            min-width: 150px;
+        }
+
+        .welcome-hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: rgba(15, 20, 25, 0.85);
+            border: 1px solid rgba(99, 102, 241, 0.18);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .feature-card h5 {
+            margin-bottom: 10px;
+            color: #e2e8f0;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 980px) {
+            .auth-card {
+                flex-direction: column;
+            }
+
+            .auth-side {
+                width: 100%;
+                flex: none;
+                border-radius: 24px 24px 0 0;
+            }
+
+            .auth-form-panel {
+                padding: 32px;
+            }
+
+            .welcome-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-hero-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                display: block;
+            }
+
+            .auth-page-container {
+                padding: 16px;
+            }
+
+            .auth-side,
+            .auth-form-card {
+                padding: 28px 22px;
+            }
+
+            .auth-side h1 {
+                font-size: 2rem;
+            }
+
+            .auth-highlights {
+                gap: 16px;
+            }
+
+            .welcome-hero-features {
+                gap: 14px;
+            }
         }
 
         /* Sidebar Styling */
@@ -495,48 +781,56 @@
         </div>
     </div>
     @else
-    <!-- Auth Pages (Login/Register) - Full Width Dark Theme -->
-    <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
-        <div style="width: 100%; max-width: 420px;">
-            <!-- Logo -->
-            <div style="text-align: center; margin-bottom: 40px;">
-                <h1 style="font-size: 2.5rem; font-weight: 700; color: #fff; margin-bottom: 10px;">
-                    <i class="fas fa-spa"></i> Angelo Salon
-                </h1>
-                <p style="color: #a0aec0; font-size: 1rem;">Professional Beauty Management</p>
-            </div>
-
-            <!-- Form Container -->
-            <div style="background: linear-gradient(135deg, #1a2332 0%, #151b28 100%); border: 1px solid #2a3f5f; border-radius: 12px; padding: 40px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);">
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <strong><i class="fas fa-exclamation-circle"></i> Errors:</strong>
-                        <ul class="mb-0" style="margin-top: 10px;">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    <!-- Auth Pages (Login/Register) - Landscape Card Layout -->
+    <div class="auth-page-container">
+        <div class="auth-card">
+            <div class="auth-side">
+                <div>
+                    <h1><i class="fas fa-spa"></i> Angelo Salon</h1>
+                    <p>Professional Beauty Management. Sign in to manage services, schedule appointments, and track payments with a clean landscape login experience.</p>
+                </div>
+                <div class="auth-highlights">
+                    <div class="auth-highlight">
+                        <h3>Faster access</h3>
+                        <p>Use a streamlined login flow designed for wider screens and modern desktops.</p>
                     </div>
-                @endif
-
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <i class="fas fa-check-circle"></i> {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    <div class="auth-highlight">
+                        <h3>Secure dashboard</h3>
+                        <p>Keep your salon operations organized with secure sign in and quick access to key tools.</p>
                     </div>
-                @endif
-
-                @yield('content')
+                </div>
             </div>
+            <div class="auth-form-panel">
+                <div class="auth-form-card">
+                    @if ($errors->any())
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong><i class="fas fa-exclamation-circle"></i> Errors:</strong>
+                            <ul class="mb-0" style="margin-top: 10px;">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    @endif
 
-            <!-- Footer Link -->
-            <div style="text-align: center; margin-top: 30px; color: #a0aec0; font-size: 0.9rem;">
-                @if(request()->route()->getName() === 'register')
-                    Already have an account? <a href="{{ route('login') }}" style="color: #6366f1; text-decoration: none; font-weight: 600;">Login here</a>
-                @else
-                    Don't have an account? <a href="{{ route('register') }}" style="color: #6366f1; text-decoration: none; font-weight: 600;">Register here</a>
-                @endif
+                    @if (session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle"></i> {{ session('success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    @endif
+
+                    @yield('content')
+
+                    <div class="auth-footer">
+                        @if(request()->route()->getName() === 'register')
+                            Already have an account? <a href="{{ route('login') }}">Login here</a>
+                        @else
+                            Don't have an account? <a href="{{ route('register') }}">Register here</a>
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
     </div>

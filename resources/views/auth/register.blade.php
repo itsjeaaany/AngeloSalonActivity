@@ -3,7 +3,8 @@
 @section('title', 'Register')
 
 @section('content')
-<h3 style="color: #e2e8f0; margin-bottom: 30px; text-align: center; font-weight: 700;">Create New Account</h3>
+<h3>Create Your Salon Account</h3>
+<p class="auth-form-text">Register now to start managing services, bookings, and payments with a beautiful dashboard.</p>
 
 <form action="{{ route('register') }}" method="POST">
     @csrf
@@ -43,7 +44,7 @@
         <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Confirm password" required>
     </div>
 
-    <button type="submit" class="btn btn-primary w-100" style="padding: 12px; font-size: 1rem; font-weight: 600; margin-top: 10px;">
+    <button type="submit" class="btn btn-primary auth-submit-btn w-100 mt-3">
         <i class="fas fa-user-plus"></i> Create Account
     </button>
 </form>

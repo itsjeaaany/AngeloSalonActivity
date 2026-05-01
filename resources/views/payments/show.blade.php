@@ -50,7 +50,7 @@
             </div>
             <div>
                 <h6 style="color: #a0aec0; font-weight: 600; margin-bottom: 10px;">Service Information</h6>
-                <div style="margin-bottom: 8px;"><strong style="color: #e2e8f0;">Service:</strong> <span style="color: #cbd5e1;">{{ $payment->appointment->service->name }}</span></div>
+                <div style="margin-bottom: 8px;"><strong style="color: #e2e8f0;">Service:</strong> <span style="color: #cbd5e1;">{{ $payment->appointment->service_names }}</span></div>
                 <div style="margin-bottom: 8px;"><strong style="color: #e2e8f0;">Date & Time:</strong> <span style="color: #cbd5e1;">{{ $payment->appointment->appointment_date->format('M d, Y H:i') }}</span></div>
                 <div style="margin-bottom: 8px;"><strong style="color: #e2e8f0;">Status:</strong>
                     @if($payment->appointment->status === 'confirmed')

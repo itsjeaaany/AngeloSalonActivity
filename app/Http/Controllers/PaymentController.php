@@ -29,7 +29,7 @@ class PaymentController extends Controller
         $validated = $request->validate([
             'status' => 'required|in:unpaid,paid,failed,refunded',
             'payment_method' => 'nullable|string|max:255',
-            'payment_date' => 'nullable|date_format:Y-m-d H:i',
+            'payment_date' => 'nullable|date_format:Y-m-d\TH:i',
             'notes' => 'nullable|string',
         ]);
 

@@ -41,7 +41,7 @@
                 @foreach ($appointments as $appointment)
                     <tr>
                         <td><strong>{{ $appointment->customer_name }}</strong></td>
-                        <td>{{ $appointment->service->name }}</td>
+                        <td>{{ $appointment->service_names }}</td>
                         <td style="font-size: 0.9rem;">{{ $appointment->appointment_date->format('Y m, d H:i') }}</td>
                         <td style="font-size: 0.85rem; color: #cbd5e1;">
                             <div>{{ $appointment->customer_phone }}</div>

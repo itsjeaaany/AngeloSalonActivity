@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\Service;
 use App\Models\Payment;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AppointmentController extends Controller
 {
@@ -24,21 +25,36 @@ class AppointmentController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'service_id' => 'required|exists:services,id',
+            'service_ids' => 'required|array|min:1',
+            'service_ids.*' => 'exists:services,id',
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'required|string|max:20',
             'customer_email' => 'required|email',
-            'appointment_date' => 'required|date_format:Y-m-d\TH:i',
+            'appointment_date' => [
+                'required',
+                'date_format:Y-m-d\TH:i',
+                Rule::unique('appointments', 'appointment_date'),
+            ],
         ]);
 
-        $service = Service::find($validated['service_id']);
-        
-        $appointment = Appointment::create(array_merge($validated, ['status' => 'pending']));
+        $serviceIds = array_values(array_filter($validated['service_ids']));
+        $primaryServiceId = $serviceIds[0];
+        $services = Service::whereIn('id', $serviceIds)->get();
+        $totalAmount = $services->sum('price');
 
-        // Create payment record
+        $appointment = Appointment::create([
+            'service_id' => $primaryServiceId,
+            'service_ids' => $serviceIds,
+            'customer_name' => $validated['customer_name'],
+            'customer_phone' => $validated['customer_phone'],
+            'customer_email' => $validated['customer_email'],
+            'appointment_date' => $validated['appointment_date'],
+            'status' => 'pending',
+        ]);
+
         Payment::create([
             'appointment_id' => $appointment->id,
-            'amount' => $service->price,
+            'amount' => $totalAmount,
             'status' => 'unpaid',
         ]);
 
@@ -54,15 +70,36 @@ class AppointmentController extends Controller
     public function update(Request $request, Appointment $appointment)
     {
         $validated = $request->validate([
-            'service_id' => 'required|exists:services,id',
+            'service_ids' => 'required|array|min:1',
+            'service_ids.*' => 'exists:services,id',
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'required|string|max:20',
             'customer_email' => 'required|email',
-            'appointment_date' => 'required|date_format:Y-m-d\TH:i',
+            'appointment_date' => [
+                'required',
+                'date_format:Y-m-d\TH:i',
+                Rule::unique('appointments', 'appointment_date')->ignore($appointment->id),
+            ],
             'status' => 'required|in:pending,confirmed,completed,cancelled',
         ]);
 
-        $appointment->update($validated);
+        $serviceIds = array_values(array_filter($validated['service_ids']));
+        $primaryServiceId = $serviceIds[0];
+
+        $appointment->update([
+            'service_id' => $primaryServiceId,
+            'service_ids' => $serviceIds,
+            'customer_name' => $validated['customer_name'],
+            'customer_phone' => $validated['customer_phone'],
+            'customer_email' => $validated['customer_email'],
+            'appointment_date' => $validated['appointment_date'],
+            'status' => $validated['status'],
+        ]);
+
+        $serviceTotal = Service::whereIn('id', $serviceIds)->sum('price');
+        if ($appointment->payment) {
+            $appointment->payment->update(['amount' => $serviceTotal]);
+        }
 
         return redirect()->route('appointments.index')->with('success', 'Appointment updated successfully!');
     }
